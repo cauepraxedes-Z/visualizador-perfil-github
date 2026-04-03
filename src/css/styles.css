@@ -1,0 +1,356 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --radius: 0.5rem;
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --ring: hsl(262, 100%, 76%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222.2, 84%, 4.9%);
+  --muted: hsl(210, 40%, 96.1%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --card: hsl(0, 0%, 100%);
+  --primary: hsl(222.2, 47.4%, 11.2%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-md: 1rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.5rem;
+  --font-2xl: 1.875rem;
+  --font-3xl: 2rem;
+  
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --transition: all 0.2s;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%);
+  background-size: 400% 400%;
+  font-family: "Inter", "Segoe UI", sans-serif;  
+  text-align: center;    
+  padding-bottom: 100px;
+  min-height: 100vh;
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  display: flex;  
+  justify-content: center;
+  flex-direction: column;
+  padding: var(--spacing-2xl) var(--spacing-md);      
+}
+
+.devicon-github-original{
+  font-size: var(--font-3xl);
+  margin-bottom: var(--spacing-xl);
+  color: #FFFFFF;
+}
+
+.section{
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.container {
+  width: 90%;
+  max-width: 64rem;
+  background: rgba(255, 255, 255, 0.98);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--radius);
+  padding: var(--spacing-xl);
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.container header {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: var(--spacing-xl) 0;
+  width: 100%;
+}
+
+.container header h2 {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xl);
+  letter-spacing: -0.025em;
+}
+
+.container header #input-search {
+  width: 100%;
+  max-width: 24rem;
+  font-size: var(--font-sm);
+  padding: 0.625rem var(--font-sm);
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid #989797;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  outline: none;
+}
+
+.container header #input-search:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.container header #input-search::placeholder {
+  color: var(--muted-foreground);
+}
+
+.container header .search-hint {
+  font-size: var(--font-sm);
+  color: #000000;
+  margin: 0 0 var(--spacing-lg);
+  letter-spacing: -0.01em;
+}
+
+.container header #btn-search {
+  width: 100%;
+  max-width: 12rem;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  margin: var(--spacing-lg) auto 0;
+  padding: 0.625rem var(--spacing-md);
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.container header #btn-search:hover {
+  background: #667eea;
+  box-shadow: var(--shadow-sm);
+}
+
+.container .profile-results.hide {
+  display: none;
+}
+
+.counters{
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 40px;
+}
+.counters h4{
+  font-weight: normal;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.counters .spam{
+  font-size: 2.2rem;
+  font-weight: 700;
+  display: block;
+}
+.repository-stats{
+  display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+
+}
+/* Cabeçalho do Perfil */
+.profile-header-custom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.bio-text {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Contadores (Seguidores/Seguindo) */
+.profile-counters {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 2rem 0 3rem;
+}
+
+.counter-item h4 {
+    font-size: 0.7rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.counter-item span {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Grid de Repositórios */
+.repo-section-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.repositories {
+   display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Card Individual (IGUAL À IMAGEM) */
+.repository-card {
+    background: #fff;
+    border: 1px solid #dfdcdc; /* Borda bem suave */
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.repo-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.2rem;
+    display: block;
+    text-decoration: none;
+}
+
+/* Lista de Status Vertical */
+.repository-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.repo-badge {
+  background: rgba(0, 0, 0, 0.1); /* Removido o fundo cinza */
+    color: #dfdcdc;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none; /* Removida a borda */
+    padding: 0;
+}
+
+.repo-section-title {
+   font-size: 1.8rem;
+    font-weight: 600;
+    margin: 2rem 0;
+    color: #1a1a1a;
+}
+
+.profile-counters {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.repo-name a { color: #111; text-decoration:none; font-weight:600 }
+
+/* Ajuste Responsivo */
+@media (max-width: 900px) {
+    .repositories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .repositories {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Component styles used by ui.js */
+.loading {
+  font-size: 1rem;
+  color: var(--muted-foreground);
+  padding: var(--spacing-md) 0;
+}
+
+.profile-card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+  background: var(--card);
+}
+
+.profile-header-custom {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--muted);
+}
+
+.profile-info {
+  text-align: left;
+}
+
+.profile-name {
+  margin: 6px 0;
+  font-size: 1.25rem;
+}
+
+.profile-link {
+  color: #0366d6;
+  text-decoration: underline;
+}
+
+.repo-section {
+  margin-top: 16px;
+}
+
+.repo-desc {
+  margin-top: 8px;
+  color: #444;
+}
+
+
+.repo-section-title {
+  margin: 12px 0 6px 0;
+}
+
+.no-repos {
+  margin-top: 12px;
+  color: #666;
+}
